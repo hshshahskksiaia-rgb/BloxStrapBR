@@ -33,11 +33,17 @@ fun App() {
     var shizukuOk by remember { mutableStateOf(ShizukuHelper.hasPermission()) }
 
     Column(
-        Modifier.fillMaxSize().background(Color(0xFF0F0F14)).padding(16.dp).verticalScroll(rememberScrollState())
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFF0F0F14))
+            .padding(16.dp)
+            .verticalScroll(rememberScrollState())
     ) {
         Text("BloxStrapBR", color = Color(0xFF7C4DFF), fontSize = 26.sp, fontWeight = FontWeight.Bold)
-        Text("Shizuku: ${if (shizukuOk) "OK" else "Sem permissão"}",
-            color = if (shizukuOk) Color(0xFF00E676) else Color(0xFFFF5252))
+        Text(
+            "Shizuku: ${if (shizukuOk) "OK" else "Sem permissão"}",
+            color = if (shizukuOk) Color(0xFF00E676) else Color(0xFFFF5252)
+        )
 
         Spacer(Modifier.height(16.dp))
         Button(onClick = { ShizukuHelper.requestPermission() }) { Text("Pedir Shizuku") }
@@ -48,35 +54,43 @@ fun App() {
         Presets.all.keys.forEach { key ->
             val sel = key == preset
             Card(
-                Modifier.fillMaxWidth().padding(vertical = 4.dp).clickable { preset = key },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 4.dp)
+                    .clickable { preset = key },
                 shape = RoundedCornerShape(10.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = if (sel) Color(0xFF2A1F4D) else Color(0xFF1A1A22)
                 )
             ) {
-                Text(key, Modifier.padding(12.dp), color = Color.White, fontWeight = FontWeight.SemiBold)
+                Text(
+                    text = key,
+                    modifier = Modifier.padding(12.dp),
+                    color = Color.White,
+                    fontWeight = FontWeight.SemiBold
+                )
             }
         }
 
         Spacer(Modifier.height(16.dp))
         Button(
-            Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7C4DFF)),
-            onClick = { log = "JSON gerado: ${FastFlagsManager.save(ctx, preset).absolutePath}" }
+            onClick = { log = "JSON gerado: ${FastFlagsManager.save(ctx, preset).absolutePath}" },
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF7C4DFF))
         ) { Text("Gerar JSON") }
 
         Spacer(Modifier.height(8.dp))
         Button(
-            Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF00BFA5)),
-            onClick = { log = ShizukuHelper.pushFlags(ctx) }
+            onClick = { log = ShizukuHelper.pushFlags(ctx) },
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF00BFA5))
         ) { Text("Aplicar via Shizuku") }
 
         Spacer(Modifier.height(8.dp))
         Button(
-            Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD50000)),
-            onClick = { log = OptimizerService.clearBackground(ctx) }
+            onClick = { log = OptimizerService.clearBackground(ctx) },
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFD50000))
         ) { Text("Limpar RAM") }
 
         Spacer(Modifier.height(16.dp))
